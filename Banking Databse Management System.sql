@@ -398,9 +398,136 @@ SELECT
     MAX(Amount) OVER () AS MaximumTransactionAmount
 FROM Transactions;
 	
+SELECT *
+FROM Customers
+WHERE FirstName LIKE 'A%';
 
+SELECT *
+FROM Customers
+WHERE Email LIKE '%gmail%';
 
-
+SELECT *
+FROM Customers
+WHERE LastName LIKE '%kar';
  
+ select * 
+ from Customers
+ where FirstName LIKE 'R%';
  
+ SELECT *
+FROM Customers
+WHERE Email LIKE '%yahoo%';
+
+SELECT *
+FROM Customers
+WHERE LastName LIKE '%P';
+
+SELECT * FROM Customers
+WHERE Phone LIKE '%99';
+
+SELECT *
+FROM Accounts
+WHERE AccountType IN ('Savings', 'Current');
+
+SELECT *
+FROM Transactions
+WHERE TransactionType IN ('Deposit', 'Withdrawal');
+
+SELECT *
+FROM Customers
+WHERE CustomerID IN (101,102,105);
+
+select * from Accounts
+where AccountType in("Savings","Current");
+
+select * from Accounts;
+
+SELECT *
+FROM Transactions
+WHERE TransactionType IN ('Deposit', 'Withdrawal');
+
+SELECT *
+FROM Customers
+WHERE CustomerID IN (103,104);
+
+SELECT *
+FROM Accounts
+WHERE Accounts_ID IN (201,202,203);
+
+SELECT *
+FROM Customers
+ORDER BY LastName ASC;
+
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC;
+
+SELECT *
+FROM Transactions
+ORDER BY TransactionDate DESC;
+
+SELECT *
+FROM Customers
+ORDER BY FirstName ASC;
+
+SELECT *
+FROM Accounts
+ORDER BY AccountType DESC;
+
+select * from Transactions;
+
+SELECT *
+FROM Transactions
+ORDER BY Amount DESC;
+
+select * from Customers;
+
+select * from Customers
+order by DateOfBirth asc;
+
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC
+LIMIT 5;
+
+SELECT *
+FROM Customers
+LIMIT 3;
+
+SELECT *
+FROM Transactions
+LIMIT 5 OFFSET 3;
+
+SELECT *
+FROM Transactions
+ORDER BY Amount DESC
+LIMIT 3;
+
+SELECT *
+FROM Customers
+LIMIT 4;
+
+SELECT *
+FROM Accounts
+LIMIT 3 OFFSET 2;
+
+SELECT *
+FROM Transactions
+ORDER BY TransactionDate DESC
+LIMIT 5;
+
+SELECT *
+FROM Accounts
+WHERE AccountType = 'Savings'
+ORDER BY Balance DESC;
+
+SELECT *
+FROM Customers
+WHERE FirstName LIKE 'S%'
+LIMIT 5;
+
+SELECT *
+FROM Transactions
+WHERE TransactionType IN ('Deposit','Withdrawal')
+ORDER BY TransactionDate DESC;
 
