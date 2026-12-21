@@ -118,15 +118,16 @@ FOREIGN KEY (BranchID)
 REFERENCES Branches(BranchID);
 
 ALTER TABLE Accounts
+DROP FOREIGN KEY fk_accounts_Branches;
+ALTER TABLE Accounts
+DROP COLUMN BranchID;
+
+ALTER TABLE Accounts
 ADD Account_ID INT PRIMARY KEY;
 
 alter table Transactions
 add Account_ID int;
 
-ALTER TABLE Transactions
-ADD CONSTRAINT fk_Transactions_Accounts
-FOREIGN KEY (Account_ID)
-REFERENCES Accounts(Account_ID);
 
 ALTER TABLE Transactions
 RENAME COLUMN Account_ID TO Accounts_ID;
@@ -145,3 +146,112 @@ alter table Loan
 add constraint fk_Loan_Customer
 foreign key (CustomerID)
 references Customers(CustomerID);
+
+
+insert into Customers(CustomerID,FirstName,LastName,Email,Phone,DateOfBirth) values
+(101,"Rahul","Sharma","Rahul@gmail.com",9856325698,"1998-04-15");
+
+select * from Accounts;
+
+describe Accounts;
+
+insert into Accounts(Accounts_ID, CustomerID, AccountType, Balance) VALUES
+(201,101,'Savings',25000);
+
+SET SQL_SAFE_UPDATES=0;
+UPDATE Customers
+SET Phone='9999999999'
+WHERE CustomerID=101;
+
+
+select * from Customers
+where CustomerID = 101;
+
+update Customers
+set Email ="Rahul@gmail.com"
+where CustomerID = 101;
+
+SELECT * FROM Customers
+WHERE CustomerID = 101;
+
+
+UPDATE Accounts
+SET Balance = 30000
+WHERE Accounts_ID = 201;
+
+select * from Accounts;
+
+select * from Customers;
+
+select * from Loan;
+
+
+
+select * from Branches;
+
+
+describe Branches;
+
+USE BankingDB;
+
+INSERT INTO Accounts
+(Accounts_ID, CustomerID, AccountType, Balance, BranchID)
+VALUES
+(202, 102, 'Current', 45000, 2),
+(203, 103, 'Savings', 35000, 3),
+(204, 104, 'Current', 55000, 4),
+(205, 105, 'Savings', 6500, 5);
+
+INSERT INTO Branches
+(BranchID, BranchName, BranchAddress, BranchPhone)
+VALUES
+(1, 'Pune Branch', 'Shivaji Nagar, Pune', '9876543210'),
+(2, 'Mumbai Branch', 'Andheri, Mumbai', '9876543211'),
+(3, 'Nashik Branch', 'College Road, Nashik', '9876543212'),
+(4, 'Solapur Branch', 'Railway Lines, Solapur', '9876543213'),
+(5, 'Kolhapur Branch', 'Rajarampuri, Kolhapur', '9876543214');
+
+INSERT INTO Customers
+(CustomerID, FirstName, LastName, Email, Phone, DateOfBirth, AccountCreationDate)
+VALUES
+(105, 'Neha', 'Sharma', 'neha@gmail.com', '9999999995', '2001-06-18', '2026-12-05'),
+(102, 'Priya', 'Patil', 'priya@gmail.com', '9999999992', '1999-08-15', '2026-12-02'),
+(103, 'Amit', 'Kulkarni', 'amit@gmail.com', '9999999993', '1997-03-20', '2026-12-03'),
+(104, 'Sneha', 'Joshi', 'sneha@gmail.com', '9999999994', '2000-11-25', '2026-12-04');
+
+INSERT INTO Loan
+(LoanID, LoanAmount, InterestRate, StartDate, EndDate, CustomerID)
+VALUES
+(501, 200000, 8.5, '2026-01-01', '2031-01-01', 101),
+(502, 350000, 9.0, '2026-02-01', '2031-02-01', 102),
+(503, 150000, 7.5, '2026-03-01', '2030-03-01', 103),
+(504, 500000, 8.0, '2026-04-01', '2032-04-01', 104),
+(505, 250000, 9.5, '2026-05-01', '2031-05-01', 105);
+
+INSERT INTO Transactions
+(TransactionID, TransactionDate, Amount, TransactionType, Accounts_ID)
+VALUES
+(301, '2026-12-01', 5000, 'Deposit', 201),
+(302, '2026-12-02', 3000, 'Withdrawal', 202),
+(303, '2026-12-03', 7000, 'Deposit', 203),
+(304, '2026-12-04', 2000, 'Withdrawal', 204),
+(305, '2026-12-05', 10000, 'Deposit', 205);
+
+delete from Transactions
+WHERE TransactionID = 302;
+
+select * from Transactions;
+
+delete from Accounts
+where Accounts_ID = 202;
+
+select * from Accounts;
+
+delete from Transactions
+where TransactionID = 302;
+
+delete from Accounts
+where Accounts_ID = 202;
+
+select * from Customers;
+
