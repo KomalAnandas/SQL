@@ -761,3 +761,20 @@ select Accounts_ID,AccountType,Balance,CustomerID
 from Accounts
 where balance=(select max(balance) from Accounts);
 
+CREATE VIEW High_Balance_Accounts AS
+SELECT
+    Accounts_ID,
+    AccountType,
+    Balance,
+    CustomerID
+FROM Accounts
+WHERE Balance > 30000;
+
+select * from High_Balance_Accounts;
+
+CREATE OR REPLACE VIEW High_Balance_Accounts AS
+SELECT a.Accounts_ID,a.AccountType,a.Balance,a.CustomerID,t.TransactionID,t.TransactionType,T.TransactionDate,t.Amount
+from Accounts a
+inner join Transactions t
+on a.Accounts_ID=t.Accounts_ID
+where a.Balance > 30000;
